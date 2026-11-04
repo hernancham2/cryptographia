@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "semi": false,
+  "singleQuote": true,
+  "printWidth": 90,
+  "ignorePatterns": [
+    "enigma",
+    "dist",
+    ".output",
+    ".tanstack",
+    "src/routeTree.gen.ts",
+    "bun.lock"
+  ]
+}

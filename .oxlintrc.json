@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "react", "unicorn", "oxc", "import"],
+  "categories": { "correctness": "error", "suspicious": "warn" },
+  "ignorePatterns": [
+    "enigma",
+    "src/components/ui",
+    "dist",
+    ".output",
+    ".tanstack",
+    "src/routeTree.gen.ts"
+  ],
+  "rules": { "react/react-in-jsx-scope": "off", "react/no-unknown-property": "off" }
+}

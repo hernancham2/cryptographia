@@ -1,0 +1,175 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-brass: var(--brass);
+  --color-stamp: var(--stamp);
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: oklch(0.95 0.015 90);
+  --foreground: oklch(0.27 0.03 250);
+  --card: oklch(0.975 0.01 90);
+  --card-foreground: oklch(0.27 0.03 250);
+  --popover: oklch(0.985 0.008 90);
+  --popover-foreground: oklch(0.27 0.03 250);
+  --primary: oklch(0.32 0.05 250);
+  --primary-foreground: oklch(0.97 0.01 90);
+  --secondary: oklch(0.92 0.015 90);
+  --secondary-foreground: oklch(0.3 0.04 250);
+  --muted: oklch(0.93 0.015 90);
+  --muted-foreground: oklch(0.5 0.03 250);
+  --accent: oklch(0.91 0.02 230);
+  --accent-foreground: oklch(0.3 0.05 250);
+  --destructive: oklch(0.55 0.2 27);
+  --border: oklch(0.86 0.02 90);
+  --input: oklch(0.84 0.02 90);
+  --ring: oklch(0.55 0.08 240);
+  --grid-line: oklch(0.86 0.02 240 / 0.45);
+  --brass: oklch(0.66 0.12 78);
+  --stamp: oklch(0.5 0.17 27);
+}
+
+.dark {
+  --background: oklch(0.19 0.025 255);
+  --foreground: oklch(0.93 0.01 240);
+  --card: oklch(0.23 0.028 255);
+  --card-foreground: oklch(0.93 0.01 240);
+  --popover: oklch(0.25 0.03 255);
+  --popover-foreground: oklch(0.93 0.01 240);
+  --primary: oklch(0.78 0.09 235);
+  --primary-foreground: oklch(0.2 0.03 255);
+  --secondary: oklch(0.29 0.03 255);
+  --secondary-foreground: oklch(0.92 0.01 240);
+  --muted: oklch(0.27 0.03 255);
+  --muted-foreground: oklch(0.7 0.03 245);
+  --accent: oklch(0.32 0.04 250);
+  --accent-foreground: oklch(0.95 0.01 240);
+  --destructive: oklch(0.65 0.2 25);
+  --border: oklch(0.33 0.03 255);
+  --input: oklch(0.36 0.03 255);
+  --ring: oklch(0.65 0.1 240);
+  --grid-line: oklch(0.4 0.04 250 / 0.35);
+  --brass: oklch(0.8 0.12 85);
+  --stamp: oklch(0.7 0.17 27);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+  html,
+  body {
+    min-height: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+}
+
+.blueprint {
+  background-color: color-mix(in oklab, var(--card) 70%, transparent);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.enigma-label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  transform: translate(-100%, -50%);
+  color: var(--foreground);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.enigma-label span {
+  padding: 0 6px 0 0;
+}
+.enigma-label::after {
+  content: '';
+  display: block;
+  width: 38px;
+  height: 1px;
+  background: color-mix(in oklab, var(--primary) 70%, transparent);
+  margin-right: -1px;
+}
+.enigma-label-right {
+  transform: translate(0, -50%);
+  flex-direction: row-reverse;
+}
+.enigma-label-right span {
+  padding: 0 0 0 6px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 8px;
+}
+
+@keyframes disc-spin {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+.disc-spin {
+  animation: disc-spin 140s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .disc-spin {
+    animation: none;
+  }
+}
+
+/* Portada: cuadrícula de plano técnico sobre papel, con viñeta. */
+.cover {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(
+      ellipse at 70% 40%,
+      transparent 30%,
+      color-mix(in oklab, var(--background) 75%, var(--primary)) 130%
+    ),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    32px 32px,
+    32px 32px;
+}
