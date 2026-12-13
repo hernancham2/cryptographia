@@ -10,8 +10,35 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdfgvxRouteImport } from './routes/adfgvx'
+import { Route as AfinRouteImport } from './routes/afin'
+import { Route as AlbertiRouteImport } from './routes/alberti'
+import { Route as AtbashRouteImport } from './routes/atbash'
+import { Route as BaconRouteImport } from './routes/bacon'
+import { Route as BifidoRouteImport } from './routes/bifido'
+import { Route as CesarRouteImport } from './routes/cesar'
+import { Route as ChaucerRouteImport } from './routes/chaucer'
+import { Route as ColumnarRouteImport } from './routes/columnar'
+import { Route as ColumnarDobleRouteImport } from './routes/columnar-doble'
+import { Route as CuatroCuadradosRouteImport } from './routes/cuatro-cuadrados'
+import { Route as DesRouteImport } from './routes/des'
 import { Route as EnigmaRouteImport } from './routes/enigma'
+import { Route as EscitalaRouteImport } from './routes/escitala'
+import { Route as FrancmasonRouteImport } from './routes/francmason'
+import { Route as HillRouteImport } from './routes/hill'
+import { Route as InterrumpidaRouteImport } from './routes/interrumpida'
+import { Route as LorenzRouteImport } from './routes/lorenz'
+import { Route as PlayfairRouteImport } from './routes/playfair'
+import { Route as PolibioRouteImport } from './routes/polibio'
+import { Route as RailFenceRouteImport } from './routes/rail-fence'
+import { Route as RossignolRouteImport } from './routes/rossignol'
+import { Route as RutaRouteImport } from './routes/ruta'
+import { Route as TrifidoRouteImport } from './routes/trifido'
+import { Route as TripleDesRouteImport } from './routes/triple-des'
 import { Route as TypexRouteImport } from './routes/typex'
+import { Route as VernamRouteImport } from './routes/vernam'
+import { Route as VicRouteImport } from './routes/vic'
+import { Route as VigenereRouteImport } from './routes/vigenere'
 import { Route as EnigmaInfoRouteImport } from './routes/enigma.info'
 
 const IndexRoute = IndexRouteImport.update({
@@ -19,14 +46,149 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdfgvxRoute = AdfgvxRouteImport.update({
+  id: '/adfgvx',
+  path: '/adfgvx',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AfinRoute = AfinRouteImport.update({
+  id: '/afin',
+  path: '/afin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlbertiRoute = AlbertiRouteImport.update({
+  id: '/alberti',
+  path: '/alberti',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AtbashRoute = AtbashRouteImport.update({
+  id: '/atbash',
+  path: '/atbash',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BaconRoute = BaconRouteImport.update({
+  id: '/bacon',
+  path: '/bacon',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BifidoRoute = BifidoRouteImport.update({
+  id: '/bifido',
+  path: '/bifido',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CesarRoute = CesarRouteImport.update({
+  id: '/cesar',
+  path: '/cesar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChaucerRoute = ChaucerRouteImport.update({
+  id: '/chaucer',
+  path: '/chaucer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ColumnarRoute = ColumnarRouteImport.update({
+  id: '/columnar',
+  path: '/columnar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ColumnarDobleRoute = ColumnarDobleRouteImport.update({
+  id: '/columnar-doble',
+  path: '/columnar-doble',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CuatroCuadradosRoute = CuatroCuadradosRouteImport.update({
+  id: '/cuatro-cuadrados',
+  path: '/cuatro-cuadrados',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DesRoute = DesRouteImport.update({
+  id: '/des',
+  path: '/des',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnigmaRoute = EnigmaRouteImport.update({
   id: '/enigma',
   path: '/enigma',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EscitalaRoute = EscitalaRouteImport.update({
+  id: '/escitala',
+  path: '/escitala',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FrancmasonRoute = FrancmasonRouteImport.update({
+  id: '/francmason',
+  path: '/francmason',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HillRoute = HillRouteImport.update({
+  id: '/hill',
+  path: '/hill',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InterrumpidaRoute = InterrumpidaRouteImport.update({
+  id: '/interrumpida',
+  path: '/interrumpida',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LorenzRoute = LorenzRouteImport.update({
+  id: '/lorenz',
+  path: '/lorenz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlayfairRoute = PlayfairRouteImport.update({
+  id: '/playfair',
+  path: '/playfair',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PolibioRoute = PolibioRouteImport.update({
+  id: '/polibio',
+  path: '/polibio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RailFenceRoute = RailFenceRouteImport.update({
+  id: '/rail-fence',
+  path: '/rail-fence',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RossignolRoute = RossignolRouteImport.update({
+  id: '/rossignol',
+  path: '/rossignol',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RutaRoute = RutaRouteImport.update({
+  id: '/ruta',
+  path: '/ruta',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrifidoRoute = TrifidoRouteImport.update({
+  id: '/trifido',
+  path: '/trifido',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TripleDesRoute = TripleDesRouteImport.update({
+  id: '/triple-des',
+  path: '/triple-des',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TypexRoute = TypexRouteImport.update({
   id: '/typex',
   path: '/typex',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VernamRoute = VernamRouteImport.update({
+  id: '/vernam',
+  path: '/vernam',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VicRoute = VicRouteImport.update({
+  id: '/vic',
+  path: '/vic',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VigenereRoute = VigenereRouteImport.update({
+  id: '/vigenere',
+  path: '/vigenere',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EnigmaInfoRoute = EnigmaInfoRouteImport.update({
@@ -37,35 +199,237 @@ const EnigmaInfoRoute = EnigmaInfoRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/adfgvx': typeof AdfgvxRoute
+  '/afin': typeof AfinRoute
+  '/alberti': typeof AlbertiRoute
+  '/atbash': typeof AtbashRoute
+  '/bacon': typeof BaconRoute
+  '/bifido': typeof BifidoRoute
+  '/cesar': typeof CesarRoute
+  '/chaucer': typeof ChaucerRoute
+  '/columnar': typeof ColumnarRoute
+  '/columnar-doble': typeof ColumnarDobleRoute
+  '/cuatro-cuadrados': typeof CuatroCuadradosRoute
+  '/des': typeof DesRoute
   '/enigma': typeof EnigmaRouteWithChildren
+  '/escitala': typeof EscitalaRoute
+  '/francmason': typeof FrancmasonRoute
+  '/hill': typeof HillRoute
+  '/interrumpida': typeof InterrumpidaRoute
+  '/lorenz': typeof LorenzRoute
+  '/playfair': typeof PlayfairRoute
+  '/polibio': typeof PolibioRoute
+  '/rail-fence': typeof RailFenceRoute
+  '/rossignol': typeof RossignolRoute
+  '/ruta': typeof RutaRoute
+  '/trifido': typeof TrifidoRoute
+  '/triple-des': typeof TripleDesRoute
   '/typex': typeof TypexRoute
+  '/vernam': typeof VernamRoute
+  '/vic': typeof VicRoute
+  '/vigenere': typeof VigenereRoute
   '/enigma/info': typeof EnigmaInfoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/adfgvx': typeof AdfgvxRoute
+  '/afin': typeof AfinRoute
+  '/alberti': typeof AlbertiRoute
+  '/atbash': typeof AtbashRoute
+  '/bacon': typeof BaconRoute
+  '/bifido': typeof BifidoRoute
+  '/cesar': typeof CesarRoute
+  '/chaucer': typeof ChaucerRoute
+  '/columnar': typeof ColumnarRoute
+  '/columnar-doble': typeof ColumnarDobleRoute
+  '/cuatro-cuadrados': typeof CuatroCuadradosRoute
+  '/des': typeof DesRoute
   '/enigma': typeof EnigmaRouteWithChildren
+  '/escitala': typeof EscitalaRoute
+  '/francmason': typeof FrancmasonRoute
+  '/hill': typeof HillRoute
+  '/interrumpida': typeof InterrumpidaRoute
+  '/lorenz': typeof LorenzRoute
+  '/playfair': typeof PlayfairRoute
+  '/polibio': typeof PolibioRoute
+  '/rail-fence': typeof RailFenceRoute
+  '/rossignol': typeof RossignolRoute
+  '/ruta': typeof RutaRoute
+  '/trifido': typeof TrifidoRoute
+  '/triple-des': typeof TripleDesRoute
   '/typex': typeof TypexRoute
+  '/vernam': typeof VernamRoute
+  '/vic': typeof VicRoute
+  '/vigenere': typeof VigenereRoute
   '/enigma/info': typeof EnigmaInfoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/adfgvx': typeof AdfgvxRoute
+  '/afin': typeof AfinRoute
+  '/alberti': typeof AlbertiRoute
+  '/atbash': typeof AtbashRoute
+  '/bacon': typeof BaconRoute
+  '/bifido': typeof BifidoRoute
+  '/cesar': typeof CesarRoute
+  '/chaucer': typeof ChaucerRoute
+  '/columnar': typeof ColumnarRoute
+  '/columnar-doble': typeof ColumnarDobleRoute
+  '/cuatro-cuadrados': typeof CuatroCuadradosRoute
+  '/des': typeof DesRoute
   '/enigma': typeof EnigmaRouteWithChildren
+  '/escitala': typeof EscitalaRoute
+  '/francmason': typeof FrancmasonRoute
+  '/hill': typeof HillRoute
+  '/interrumpida': typeof InterrumpidaRoute
+  '/lorenz': typeof LorenzRoute
+  '/playfair': typeof PlayfairRoute
+  '/polibio': typeof PolibioRoute
+  '/rail-fence': typeof RailFenceRoute
+  '/rossignol': typeof RossignolRoute
+  '/ruta': typeof RutaRoute
+  '/trifido': typeof TrifidoRoute
+  '/triple-des': typeof TripleDesRoute
   '/typex': typeof TypexRoute
+  '/vernam': typeof VernamRoute
+  '/vic': typeof VicRoute
+  '/vigenere': typeof VigenereRoute
   '/enigma/info': typeof EnigmaInfoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/enigma' | '/typex' | '/enigma/info'
+  fullPaths:
+    | '/'
+    | '/adfgvx'
+    | '/afin'
+    | '/alberti'
+    | '/atbash'
+    | '/bacon'
+    | '/bifido'
+    | '/cesar'
+    | '/chaucer'
+    | '/columnar'
+    | '/columnar-doble'
+    | '/cuatro-cuadrados'
+    | '/des'
+    | '/enigma'
+    | '/escitala'
+    | '/francmason'
+    | '/hill'
+    | '/interrumpida'
+    | '/lorenz'
+    | '/playfair'
+    | '/polibio'
+    | '/rail-fence'
+    | '/rossignol'
+    | '/ruta'
+    | '/trifido'
+    | '/triple-des'
+    | '/typex'
+    | '/vernam'
+    | '/vic'
+    | '/vigenere'
+    | '/enigma/info'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/enigma' | '/typex' | '/enigma/info'
-  id: '__root__' | '/' | '/enigma' | '/typex' | '/enigma/info'
+  to:
+    | '/'
+    | '/adfgvx'
+    | '/afin'
+    | '/alberti'
+    | '/atbash'
+    | '/bacon'
+    | '/bifido'
+    | '/cesar'
+    | '/chaucer'
+    | '/columnar'
+    | '/columnar-doble'
+    | '/cuatro-cuadrados'
+    | '/des'
+    | '/enigma'
+    | '/escitala'
+    | '/francmason'
+    | '/hill'
+    | '/interrumpida'
+    | '/lorenz'
+    | '/playfair'
+    | '/polibio'
+    | '/rail-fence'
+    | '/rossignol'
+    | '/ruta'
+    | '/trifido'
+    | '/triple-des'
+    | '/typex'
+    | '/vernam'
+    | '/vic'
+    | '/vigenere'
+    | '/enigma/info'
+  id:
+    | '__root__'
+    | '/'
+    | '/adfgvx'
+    | '/afin'
+    | '/alberti'
+    | '/atbash'
+    | '/bacon'
+    | '/bifido'
+    | '/cesar'
+    | '/chaucer'
+    | '/columnar'
+    | '/columnar-doble'
+    | '/cuatro-cuadrados'
+    | '/des'
+    | '/enigma'
+    | '/escitala'
+    | '/francmason'
+    | '/hill'
+    | '/interrumpida'
+    | '/lorenz'
+    | '/playfair'
+    | '/polibio'
+    | '/rail-fence'
+    | '/rossignol'
+    | '/ruta'
+    | '/trifido'
+    | '/triple-des'
+    | '/typex'
+    | '/vernam'
+    | '/vic'
+    | '/vigenere'
+    | '/enigma/info'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdfgvxRoute: typeof AdfgvxRoute
+  AfinRoute: typeof AfinRoute
+  AlbertiRoute: typeof AlbertiRoute
+  AtbashRoute: typeof AtbashRoute
+  BaconRoute: typeof BaconRoute
+  BifidoRoute: typeof BifidoRoute
+  CesarRoute: typeof CesarRoute
+  ChaucerRoute: typeof ChaucerRoute
+  ColumnarRoute: typeof ColumnarRoute
+  ColumnarDobleRoute: typeof ColumnarDobleRoute
+  CuatroCuadradosRoute: typeof CuatroCuadradosRoute
+  DesRoute: typeof DesRoute
   EnigmaRoute: typeof EnigmaRouteWithChildren
+  EscitalaRoute: typeof EscitalaRoute
+  FrancmasonRoute: typeof FrancmasonRoute
+  HillRoute: typeof HillRoute
+  InterrumpidaRoute: typeof InterrumpidaRoute
+  LorenzRoute: typeof LorenzRoute
+  PlayfairRoute: typeof PlayfairRoute
+  PolibioRoute: typeof PolibioRoute
+  RailFenceRoute: typeof RailFenceRoute
+  RossignolRoute: typeof RossignolRoute
+  RutaRoute: typeof RutaRoute
+  TrifidoRoute: typeof TrifidoRoute
+  TripleDesRoute: typeof TripleDesRoute
   TypexRoute: typeof TypexRoute
+  VernamRoute: typeof VernamRoute
+  VicRoute: typeof VicRoute
+  VigenereRoute: typeof VigenereRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -77,6 +441,90 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/adfgvx': {
+      id: '/adfgvx'
+      path: '/adfgvx'
+      fullPath: '/adfgvx'
+      preLoaderRoute: typeof AdfgvxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/afin': {
+      id: '/afin'
+      path: '/afin'
+      fullPath: '/afin'
+      preLoaderRoute: typeof AfinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/alberti': {
+      id: '/alberti'
+      path: '/alberti'
+      fullPath: '/alberti'
+      preLoaderRoute: typeof AlbertiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/atbash': {
+      id: '/atbash'
+      path: '/atbash'
+      fullPath: '/atbash'
+      preLoaderRoute: typeof AtbashRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bacon': {
+      id: '/bacon'
+      path: '/bacon'
+      fullPath: '/bacon'
+      preLoaderRoute: typeof BaconRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bifido': {
+      id: '/bifido'
+      path: '/bifido'
+      fullPath: '/bifido'
+      preLoaderRoute: typeof BifidoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cesar': {
+      id: '/cesar'
+      path: '/cesar'
+      fullPath: '/cesar'
+      preLoaderRoute: typeof CesarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chaucer': {
+      id: '/chaucer'
+      path: '/chaucer'
+      fullPath: '/chaucer'
+      preLoaderRoute: typeof ChaucerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/columnar': {
+      id: '/columnar'
+      path: '/columnar'
+      fullPath: '/columnar'
+      preLoaderRoute: typeof ColumnarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/columnar-doble': {
+      id: '/columnar-doble'
+      path: '/columnar-doble'
+      fullPath: '/columnar-doble'
+      preLoaderRoute: typeof ColumnarDobleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cuatro-cuadrados': {
+      id: '/cuatro-cuadrados'
+      path: '/cuatro-cuadrados'
+      fullPath: '/cuatro-cuadrados'
+      preLoaderRoute: typeof CuatroCuadradosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/des': {
+      id: '/des'
+      path: '/des'
+      fullPath: '/des'
+      preLoaderRoute: typeof DesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/enigma': {
       id: '/enigma'
       path: '/enigma'
@@ -84,11 +532,116 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnigmaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/escitala': {
+      id: '/escitala'
+      path: '/escitala'
+      fullPath: '/escitala'
+      preLoaderRoute: typeof EscitalaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/francmason': {
+      id: '/francmason'
+      path: '/francmason'
+      fullPath: '/francmason'
+      preLoaderRoute: typeof FrancmasonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hill': {
+      id: '/hill'
+      path: '/hill'
+      fullPath: '/hill'
+      preLoaderRoute: typeof HillRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/interrumpida': {
+      id: '/interrumpida'
+      path: '/interrumpida'
+      fullPath: '/interrumpida'
+      preLoaderRoute: typeof InterrumpidaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lorenz': {
+      id: '/lorenz'
+      path: '/lorenz'
+      fullPath: '/lorenz'
+      preLoaderRoute: typeof LorenzRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/playfair': {
+      id: '/playfair'
+      path: '/playfair'
+      fullPath: '/playfair'
+      preLoaderRoute: typeof PlayfairRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/polibio': {
+      id: '/polibio'
+      path: '/polibio'
+      fullPath: '/polibio'
+      preLoaderRoute: typeof PolibioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rail-fence': {
+      id: '/rail-fence'
+      path: '/rail-fence'
+      fullPath: '/rail-fence'
+      preLoaderRoute: typeof RailFenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rossignol': {
+      id: '/rossignol'
+      path: '/rossignol'
+      fullPath: '/rossignol'
+      preLoaderRoute: typeof RossignolRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ruta': {
+      id: '/ruta'
+      path: '/ruta'
+      fullPath: '/ruta'
+      preLoaderRoute: typeof RutaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trifido': {
+      id: '/trifido'
+      path: '/trifido'
+      fullPath: '/trifido'
+      preLoaderRoute: typeof TrifidoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/triple-des': {
+      id: '/triple-des'
+      path: '/triple-des'
+      fullPath: '/triple-des'
+      preLoaderRoute: typeof TripleDesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/typex': {
       id: '/typex'
       path: '/typex'
       fullPath: '/typex'
       preLoaderRoute: typeof TypexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vernam': {
+      id: '/vernam'
+      path: '/vernam'
+      fullPath: '/vernam'
+      preLoaderRoute: typeof VernamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vic': {
+      id: '/vic'
+      path: '/vic'
+      fullPath: '/vic'
+      preLoaderRoute: typeof VicRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vigenere': {
+      id: '/vigenere'
+      path: '/vigenere'
+      fullPath: '/vigenere'
+      preLoaderRoute: typeof VigenereRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/enigma/info': {
@@ -114,8 +667,35 @@ const EnigmaRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdfgvxRoute: AdfgvxRoute,
+  AfinRoute: AfinRoute,
+  AlbertiRoute: AlbertiRoute,
+  AtbashRoute: AtbashRoute,
+  BaconRoute: BaconRoute,
+  BifidoRoute: BifidoRoute,
+  CesarRoute: CesarRoute,
+  ChaucerRoute: ChaucerRoute,
+  ColumnarRoute: ColumnarRoute,
+  ColumnarDobleRoute: ColumnarDobleRoute,
+  CuatroCuadradosRoute: CuatroCuadradosRoute,
+  DesRoute: DesRoute,
   EnigmaRoute: EnigmaRouteWithChildren,
+  EscitalaRoute: EscitalaRoute,
+  FrancmasonRoute: FrancmasonRoute,
+  HillRoute: HillRoute,
+  InterrumpidaRoute: InterrumpidaRoute,
+  LorenzRoute: LorenzRoute,
+  PlayfairRoute: PlayfairRoute,
+  PolibioRoute: PolibioRoute,
+  RailFenceRoute: RailFenceRoute,
+  RossignolRoute: RossignolRoute,
+  RutaRoute: RutaRoute,
+  TrifidoRoute: TrifidoRoute,
+  TripleDesRoute: TripleDesRoute,
   TypexRoute: TypexRoute,
+  VernamRoute: VernamRoute,
+  VicRoute: VicRoute,
+  VigenereRoute: VigenereRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

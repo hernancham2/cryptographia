@@ -23,14 +23,42 @@ bun run build
 
 ## Estructura
 
-- `src/lib/enigma/` — motor puro (rotores, reflectores, plugboard, doble paso, traza de cada letra) y stores.
-  Sin dependencias de React salvo `store.ts`. Verificado con vectores conocidos (`AAAAA → BDZGO`).
-- `src/components/enigma3d/` — escena 3D: `layout.ts` (geometría y camino de la señal), `parts.tsx`
-  (carcasa, teclado, lámparas, plugboard, rotores, reflector), `SignalPath.tsx`.
-- `src/components/enigma/` — paneles de la interfaz (configuración con selector de plugboard, vista 3D por
-  módulos, paso a paso con el recorrido de cada letra, mensaje y texto cifrado).
-- `src/routes/` — `/` (hub de métodos), `/enigma` (simulador), `/enigma/info` (historia y curiosidades).
-- `enigma/` — repo de referencia clonado (ignorado por git, tsconfig y oxlint).
+```
+src/
+  routes/              Una ruta por página. Solo conectan la URL con su funcionalidad.
+  features/            Todo lo propio de cada método, junto.
+    rotor-machines/    Enigma y Typex: engine/, components/, scene3d/, store.ts
+    des/               DES y Triple DES: engine/, components/
+    lorenz/            Lorenz SZ40/42: engine/, components/
+    monoalphabetic/    Atbash, César, Afín, Francmasón, Bacon y Chaucer
+    polyalphabetic/    Vigenère, Vernam y Alberti
+    polygraphic/       Hill, Polibio y Playfair
+    transposition/     Escítala, columnares, ruta, interrumpida y Rail Fence
+    mixed/             Rossignol, ADFGVX, VIC, bífido, trífido y Four-Square
+    home/              Secciones de la portada
+  catalog/             methods.ts (índice de métodos) y simulators.ts (los disponibles)
+  components/
+    ui/                shadcn/ui (generado con la CLI)
+    layout/            Marco y cabecera comunes de los simuladores
+    workbench/         Piezas de los simuladores de texto (panel, pasos, frecuencias)
+  lib/                 Utilidades compartidas (tema, clases)
+```
+
+- `engine/` es lógica pura, sin React, con sus pruebas al lado.
+- Una funcionalidad no importa de otra. Lo que compartan va a `components/` o `lib/`
+  (lo comprueba `src/catalog/catalog.test.ts`).
+- Dentro de una carpeta se importa con `./`; hacia fuera, con `@/`.
+- `/enigma/` en la raíz es un repo de referencia opcional (ignorado por git, lint y formato).
+
+## Añadir un método
+
+1. Crea `src/features/<metodo>/engine/` con la lógica y sus pruebas.
+2. Crea `src/features/<metodo>/components/` con la interfaz.
+3. Añade su entrada en `src/catalog/simulators.ts`, con su familia (`group`); de ahí salen
+   la portada, la navegación y la cabecera.
+4. Crea `src/routes/<metodo>.tsx` usando `SimulatorPage`, y ejecuta `bun run generate-routes`.
+5. En `src/catalog/methods.ts`, pon `to: '/<metodo>'` en el método.
+6. Ejecuta `bun run test`, `bun run typecheck` y `bun run lint`.
 
 ## Notas del modelo
 
