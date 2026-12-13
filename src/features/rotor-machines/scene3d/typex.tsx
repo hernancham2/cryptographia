@@ -16,8 +16,8 @@ import {
   reflSocket,
   reflectorLead,
 } from './layout'
-import { ALPHABET } from '@/lib/enigma/data'
-import { reflectorPairsOf } from '@/lib/enigma/machine'
+import { ALPHABET } from '@/features/rotor-machines/engine/data'
+import { reflectorPairsOf } from '@/features/rotor-machines/engine/machine'
 import { Glass } from './parts'
 import type { ScenePalette } from './palette'
 import { letterTexture } from './textures'

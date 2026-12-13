@@ -7,7 +7,8 @@ export interface StepInfo {
 }
 
 const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1)
-const fixedNote = (label: string) => (label.startsWith('Estator') ? ' Es fijo: nunca gira.' : '')
+const fixedNote = (label: string) =>
+  label.startsWith('Estator') ? ' Es fijo: nunca gira.' : ''
 
 /** Texto didáctico (en español) para cada paso del recorrido de la señal. */
 export function describeStep(step: SignalStep): StepInfo {
@@ -49,12 +50,20 @@ export function describeStep(step: SignalStep): StepInfo {
           ? a === b
             ? `Sin cable en ${a}: sale sin cambios.`
             : `Vuelve por el mismo cable al revés: ${a} → ${b}.`
-          : a === b ? `Sin cable en ${a}: sale sin cambios.` : `Se intercambia de nuevo: ${a} ↔ ${b}.`,
+          : a === b
+            ? `Sin cable en ${a}: sale sin cambios.`
+            : `Se intercambia de nuevo: ${a} ↔ ${b}.`,
       }
     case 'lamp':
       return step.label === 'Lámpara'
-        ? { title: 'Lámpara', description: `Se enciende la lámpara ${b}: esa es la letra cifrada.` }
-        : { title: step.label, description: `Se imprime la letra ${b}: esa es la letra cifrada.` }
+        ? {
+            title: 'Lámpara',
+            description: `Se enciende la lámpara ${b}: esa es la letra cifrada.`,
+          }
+        : {
+            title: step.label,
+            description: `Se imprime la letra ${b}: esa es la letra cifrada.`,
+          }
   }
 }
 

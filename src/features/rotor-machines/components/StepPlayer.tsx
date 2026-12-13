@@ -14,7 +14,7 @@ import {
   Undo2,
 } from 'lucide-react'
 import { useEffect, useRef } from 'react'
-import { stepColor } from '@/components/enigma3d/layout'
+import { stepColor } from '@/features/rotor-machines/scene3d/layout'
 import { Button } from '@/components/ui/button'
 import {
   Select,
@@ -25,11 +25,17 @@ import {
 } from '@/components/ui/select'
 import { Slider } from '@/components/ui/slider'
 import { Switch } from '@/components/ui/switch'
-import { describeStep } from '@/lib/enigma/describe'
-import { indexLetter } from '@/lib/enigma/machine'
-import type { SignalStep } from '@/lib/enigma/machine'
-import { jumpToLetter, patchUi, stepsOf, uiStore, useResult } from '@/lib/enigma/store'
-import type { UiState } from '@/lib/enigma/store'
+import { describeStep } from '@/features/rotor-machines/engine/describe'
+import { indexLetter } from '@/features/rotor-machines/engine/machine'
+import type { SignalStep } from '@/features/rotor-machines/engine/machine'
+import {
+  jumpToLetter,
+  patchUi,
+  stepsOf,
+  uiStore,
+  useResult,
+} from '@/features/rotor-machines/store'
+import type { UiState } from '@/features/rotor-machines/store'
 import { cn } from '@/lib/utils'
 
 const SPEEDS = [
@@ -49,7 +55,11 @@ function Toggle({
   const checked = useSelector(uiStore, (s) => s[field])
   return (
     <label className="flex items-center gap-1.5 whitespace-nowrap text-xs text-muted-foreground">
-      <Switch size="sm" checked={checked} onCheckedChange={(v) => patchUi({ [field]: v })} />
+      <Switch
+        size="sm"
+        checked={checked}
+        onCheckedChange={(v) => patchUi({ [field]: v })}
+      />
       {label}
     </label>
   )
@@ -72,8 +82,10 @@ const ICONS: Record<SignalStep['kind'], typeof Keyboard> = {
 function usePlayback(letters: number, steps: number) {
   const lettersRef = useRef(letters)
   const stepsRef = useRef(steps)
-  lettersRef.current = letters
-  stepsRef.current = steps
+  useEffect(() => {
+    lettersRef.current = letters
+    stepsRef.current = steps
+  })
   const playing = useSelector(uiStore, (s) => s.playing)
 
   useEffect(() => {
@@ -141,7 +153,9 @@ export function StepPlayer() {
           {playing ? <Pause /> : <Play />}
         </Button>
         <span className="whitespace-nowrap font-mono text-xs text-muted-foreground">
-          {trace ? `${cursor + 1}/${traces.length} · ${trace.input}→${trace.output}` : '—'}
+          {trace
+            ? `${cursor + 1}/${traces.length} · ${trace.input}→${trace.output}`
+            : '—'}
         </span>
         <Slider
           className="min-w-40 flex-1"
@@ -231,7 +245,10 @@ export function StepPlayer() {
                   </span>
                   <span className="truncate">{info.title}</span>
                 </span>
-                <span className="flex items-center justify-between gap-1" style={{ color }}>
+                <span
+                  className="flex items-center justify-between gap-1"
+                  style={{ color }}
+                >
                   <Icon className="size-5" strokeWidth={1.5} />
                   <span className="font-mono text-sm font-bold">
                     {s.kind === 'keyboard' || s.kind === 'lamp'

@@ -1,6 +1,6 @@
 import { useSelector } from '@tanstack/react-store'
 import { Box, Eye, EyeOff, Layers, Maximize2, Minimize2, RotateCw } from 'lucide-react'
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState, useSyncExternalStore } from 'react'
 import { Button } from '@/components/ui/button'
 import {
   Select,
@@ -10,8 +10,8 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { patchUi, uiStore } from '@/lib/enigma/store'
-import type { ModuleId } from '@/lib/enigma/store'
+import { patchUi, uiStore } from '@/features/rotor-machines/store'
+import type { ModuleId } from '@/features/rotor-machines/store'
 import { cn } from '@/lib/utils'
 
 const MODULES: { value: ModuleId; label: string }[] = [
@@ -24,7 +24,9 @@ const MODULES: { value: ModuleId; label: string }[] = [
 ]
 
 const EnigmaScene = lazy(() =>
-  import('@/components/enigma3d/EnigmaScene').then((m) => ({ default: m.EnigmaScene })),
+  import('@/features/rotor-machines/scene3d/EnigmaScene').then((m) => ({
+    default: m.EnigmaScene,
+  })),
 )
 
 function ToolButton({
@@ -43,13 +45,13 @@ function ToolButton({
       <TooltipTrigger
         render={
           <Button
-          variant="outline"
-          size="icon"
-          aria-label={label}
-          aria-pressed={active}
-          onClick={onClick}
-          className={cn('bg-card/90 backdrop-blur', active && 'bg-accent')}
-         />
+            variant="outline"
+            size="icon"
+            aria-label={label}
+            aria-pressed={active}
+            onClick={onClick}
+            className={cn('bg-card/90 backdrop-blur', active && 'bg-accent')}
+          />
         }
       >
         {children}
@@ -59,25 +61,31 @@ function ToolButton({
   )
 }
 
+const subscribeNever = () => () => {}
+
+const resetView = async () => {
+  const { sceneControl } = await import('@/features/rotor-machines/scene3d/EnigmaScene')
+  sceneControl.reset()
+}
+
 export function SceneCard() {
-  const [mounted, setMounted] = useState(false)
+  // `false` en el servidor y al hidratar; la escena 3D solo existe en el cliente.
+  const mounted = useSyncExternalStore(
+    subscribeNever,
+    () => true,
+    () => false,
+  )
   const [expanded, setExpanded] = useState(false)
   const interior = useSelector(uiStore, (s) => s.showInterior)
   const autoRotate = useSelector(uiStore, (s) => s.autoRotate)
   const focus = useSelector(uiStore, (s) => s.focus)
 
-  useEffect(() => setMounted(true), [])
   useEffect(() => {
     if (!expanded) return
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setExpanded(false)
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [expanded])
-
-  const resetView = async () => {
-    const { sceneControl } = await import('@/components/enigma3d/EnigmaScene')
-    sceneControl.reset()
-  }
 
   return (
     <section
@@ -129,7 +137,11 @@ export function SceneCard() {
           items={MODULES}
           onValueChange={(v) => v && patchUi({ focus: v as ModuleId })}
         >
-          <SelectTrigger size="sm" className="w-44 bg-card/90 backdrop-blur" aria-label="Módulo a visualizar">
+          <SelectTrigger
+            size="sm"
+            className="w-44 bg-card/90 backdrop-blur"
+            aria-label="Módulo a visualizar"
+          >
             <Layers className="size-4" />
             <SelectValue />
           </SelectTrigger>

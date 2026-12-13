@@ -1,12 +1,12 @@
 import { useState } from 'react'
-import { ensureMachine } from '@/lib/enigma/store'
+import { ensureMachine } from '@/features/rotor-machines/store'
 import { ConfigPanel } from './ConfigPanel'
 import { CipherPanel, MessagePanel } from './MessagePanels'
 import { SceneCard } from './SceneCard'
 import { StepPlayer } from './StepPlayer'
 
 /** Disposición común del simulador de máquinas de rotores (Enigma y Typex). */
-export function Simulator({ machine }: { machine: 'enigma' | 'typex' }) {
+export function RotorSimulator({ machine }: { machine: 'enigma' | 'typex' }) {
   // Debe ocurrir antes de que ConfigPanel lea el store para sus valores iniciales.
   useState(() => ensureMachine(machine))
   return (

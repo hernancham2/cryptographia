@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { defaultConfig, encryptTrace } from '@/lib/enigma/machine'
+import { defaultConfig, encryptTrace } from '@/features/rotor-machines/engine/machine'
 import { buildSignalPath, polylineLength, slicePolyline } from './layout'
 
 describe('camino de la señal 3D', () => {

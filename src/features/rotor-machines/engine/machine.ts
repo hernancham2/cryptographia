@@ -101,8 +101,11 @@ export function validDirectedPairs(pairs: [string, string][]): [string, string][
  * se completa con la identidad y, si un contacto quedó ocupado, con los libres en orden alfabético
  * para que siga siendo una permutación. A la vuelta la señal recorre los mismos cables al revés.
  */
-export function directedPlugboardMap(pairs: [string, string][]): { forward: number[]; backward: number[] } {
-  const forward = new Array<number>(26).fill(-1)
+export function directedPlugboardMap(pairs: [string, string][]): {
+  forward: number[]
+  backward: number[]
+} {
+  const forward = Array.from<number>({ length: 26 }).fill(-1)
   const taken = new Set<number>()
   for (const [a, b] of validDirectedPairs(pairs)) {
     forward[letterIndex(a)] = letterIndex(b)
@@ -131,7 +134,7 @@ export function reflectorPairsOf(wiring: string): [string, string][] {
 
 /** Cableado de un reflector a partir de sus cordones; `null` si no cubren las 26 letras una vez. */
 export function reflectorWiringFromPairs(pairs: [string, string][]): string | null {
-  const map = new Array<string>(26).fill('')
+  const map = Array.from<string>({ length: 26 }).fill('')
   for (const [a, b] of pairs) {
     const i = letterIndex(a)
     const j = letterIndex(b)
@@ -158,7 +161,7 @@ export function plugboardMap(pairs: [string, string][]): number[] {
 }
 
 function inverse(table: number[]): number[] {
-  const inv = new Array<number>(26)
+  const inv = Array.from<number>({ length: 26 })
   table.forEach((v, i) => (inv[v] = i))
   return inv
 }
@@ -207,7 +210,13 @@ export function encryptTrace(config: EnigmaConfig, text: string): LetterTrace[] 
   const model = MODELS[config.model]
   const defs = config.rotors.map((id) => {
     const forward = [...ROTORS[id as keyof typeof ROTORS].wiring].map(letterIndex)
-    return { id, name: rotorName(id), forward, backward: inverse(forward), notches: rotorNotches(id) }
+    return {
+      id,
+      name: rotorName(id),
+      forward,
+      backward: inverse(forward),
+      notches: rotorNotches(id),
+    }
   })
   const wiring = reflectorWiring(config)
   const reflector = [...wiring].map(letterIndex)
@@ -232,13 +241,26 @@ export function encryptTrace(config: EnigmaConfig, text: string): LetterTrace[] 
   for (const ch of text) {
     const input = letterIndex(ch)
     if (input < 0) continue
-    const adv = advance(positions, (slot) => defs[slot].notches, model.fixedCount, model.doubleStep)
+    const adv = advance(
+      positions,
+      (slot) => defs[slot].notches,
+      model.fixedCount,
+      model.doubleStep,
+    )
     positions = adv.positions
 
-    const steps: SignalStep[] = [{ kind: 'keyboard', label: 'Teclado', from: input, to: input }]
+    const steps: SignalStep[] = [
+      { kind: 'keyboard', label: 'Teclado', from: input, to: input },
+    ]
     let c = plug.forward[input]
     if (model.plugboard) {
-      steps.push({ kind: 'plugboard-in', label: 'Plugboard', from: input, to: c, directed })
+      steps.push({
+        kind: 'plugboard-in',
+        label: 'Plugboard',
+        from: input,
+        to: c,
+        directed,
+      })
     }
 
     for (let slot = n - 1; slot >= 0; slot--) {
@@ -256,7 +278,13 @@ export function encryptTrace(config: EnigmaConfig, text: string): LetterTrace[] 
     }
     const lit = plug.backward[c]
     if (model.plugboard) {
-      steps.push({ kind: 'plugboard-out', label: 'Plugboard', from: c, to: lit, directed })
+      steps.push({
+        kind: 'plugboard-out',
+        label: 'Plugboard',
+        from: c,
+        to: lit,
+        directed,
+      })
     }
     steps.push({
       kind: 'lamp',

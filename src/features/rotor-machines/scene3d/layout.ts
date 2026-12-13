@@ -1,6 +1,6 @@
 import { Vector3 } from 'three'
-import type { SignalStep } from '@/lib/enigma/machine'
-import { indexLetter } from '@/lib/enigma/machine'
+import type { SignalStep } from '@/features/rotor-machines/engine/machine'
+import { indexLetter } from '@/features/rotor-machines/engine/machine'
 
 export const STEP = (Math.PI * 2) / 26
 

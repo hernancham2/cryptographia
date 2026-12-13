@@ -3,16 +3,17 @@ import { GizmoHelper, GizmoViewport, OrbitControls } from '@react-three/drei'
 import { useSelector } from '@tanstack/react-store'
 import { useEffect, useMemo, useRef } from 'react'
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib'
-import { ALPHABET, MODELS, ROTORS } from '@/lib/enigma/data'
+import { useTheme } from '@/lib/theme'
+import { ALPHABET, MODELS, ROTORS } from '@/features/rotor-machines/engine/data'
 import {
   directedPlugboardMap,
   letterIndex,
   reflectorWiring,
   validDirectedPairs,
   validPlugPairs,
-} from '@/lib/enigma/machine'
-import { configStore, stepsOf, uiStore, useResult } from '@/lib/enigma/store'
-import type { ModuleId } from '@/lib/enigma/store'
+} from '@/features/rotor-machines/engine/machine'
+import { configStore, stepsOf, uiStore, useResult } from '@/features/rotor-machines/store'
+import type { ModuleId } from '@/features/rotor-machines/store'
 import {
   AXIS_Y,
   AXIS_Z,
@@ -116,7 +117,7 @@ function Machine() {
   const cursor = useSelector(uiStore, (s) => s.cursor)
   const phase = useSelector(uiStore, (s) => s.phase)
   const interior = useSelector(uiStore, (s) => s.showInterior)
-  const theme = useSelector(uiStore, (s) => s.theme)
+  const theme = useTheme()
   const focus = useSelector(uiStore, (s) => s.focus)
   const palette = PALETTES[theme]
   const all = focus === 'all'
@@ -265,7 +266,7 @@ function Machine() {
 
 export function EnigmaScene() {
   const controls = useRef<OrbitControlsImpl>(null)
-  const theme = useSelector(uiStore, (s) => s.theme)
+  const theme = useTheme()
   const autoRotate = useSelector(uiStore, (s) => s.autoRotate)
   const focus = useSelector(uiStore, (s) => s.focus)
   const n = useSelector(configStore, (c) => c.rotors.length)

@@ -2,7 +2,7 @@ import { useForm } from '@tanstack/react-form'
 import { useSelector } from '@tanstack/react-store'
 import { Eraser, Shuffle, X } from 'lucide-react'
 import { useState } from 'react'
-import { KEY_ROWS, TYPEX_ROWS } from '@/components/enigma3d/layout'
+import { KEY_ROWS, TYPEX_ROWS } from '@/features/rotor-machines/scene3d/layout'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import {
@@ -12,16 +12,22 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { ALPHABET, MODELS, REFLECTORS, ROTORS, rotorShort } from '@/lib/enigma/data'
-import type { ModelId, ReflectorId } from '@/lib/enigma/data'
+import {
+  ALPHABET,
+  MODELS,
+  REFLECTORS,
+  ROTORS,
+  rotorShort,
+} from '@/features/rotor-machines/engine/data'
+import type { ModelId, ReflectorId } from '@/features/rotor-machines/engine/data'
 import {
   MAX_PLUGS,
   defaultConfig,
   reflectorPairsOf,
   reflectorWiringFromPairs,
-} from '@/lib/enigma/machine'
-import type { EnigmaConfig } from '@/lib/enigma/machine'
-import { configStore, patchUi, uiStore, useResult } from '@/lib/enigma/store'
+} from '@/features/rotor-machines/engine/machine'
+import type { EnigmaConfig } from '@/features/rotor-machines/engine/machine'
+import { configStore, patchUi, uiStore, useResult } from '@/features/rotor-machines/store'
 import { cn } from '@/lib/utils'
 
 const SLOT_LABELS: Record<number, string[]> = {
@@ -38,7 +44,7 @@ function slotOptions(model: ModelId, slot: number): string[] {
   return def.movable
 }
 
-const shuffled = <T,>(items: T[]) => [...items].sort(() => Math.random() - 0.5)
+const shuffled = <T,>(items: T[]) => items.toSorted(() => Math.random() - 0.5)
 
 type PlugRow = [string, string]
 
@@ -157,7 +163,11 @@ function PlugboardPicker({
           <Eraser /> Limpiar
         </Button>
       </div>
-      <div className="flex flex-col items-center gap-0.5" role="group" aria-label="Selector de cables">
+      <div
+        className="flex flex-col items-center gap-0.5"
+        role="group"
+        aria-label="Selector de cables"
+      >
         {rows.map((row) => (
           <div key={row} className="flex gap-0.5">
             {[...row].map((ch) => {
@@ -307,7 +317,11 @@ function ReflectorEditor({
           <Eraser /> Restablecer B
         </Button>
       </div>
-      <div className="flex flex-col items-center gap-0.5" role="group" aria-label="Cordones del reflector">
+      <div
+        className="flex flex-col items-center gap-0.5"
+        role="group"
+        aria-label="Cordones del reflector"
+      >
         {REFLECTOR_ROWS.map((row) => (
           <div key={row} className="flex gap-0.5">
             {[...row].map((ch) => (
@@ -375,7 +389,9 @@ export function ConfigPanel() {
     form.setFieldValue('rotors', rotors)
     form.setFieldValue(
       'positions',
-      rotors.map((id) => (ROTORS[id as keyof typeof ROTORS].fixed ? 0 : Math.floor(Math.random() * 26))),
+      rotors.map((id) =>
+        ROTORS[id as keyof typeof ROTORS].fixed ? 0 : Math.floor(Math.random() * 26),
+      ),
     )
     if (def.plugboardMode === 'directed') {
       const from = shuffled([...ALPHABET])
@@ -390,7 +406,10 @@ export function ConfigPanel() {
       const letters = shuffled([...ALPHABET])
       form.setFieldValue(
         'plugboard',
-        Array.from({ length: MAX_PLUGS }, (_, i) => [letters[i * 2], letters[i * 2 + 1]] as PlugRow),
+        Array.from(
+          { length: MAX_PLUGS },
+          (_, i) => [letters[i * 2], letters[i * 2 + 1]] as PlugRow,
+        ),
       )
     }
   }
@@ -410,37 +429,37 @@ export function ConfigPanel() {
             (m) => m.family === MODELS[field.state.value].family,
           )
           return (
-          <div className="flex items-end gap-2">
-            <div className="flex-1 space-y-1">
-              <Label className="text-xs">Modelo</Label>
-              <Select
-                value={field.state.value}
-                items={family.map((m) => ({ value: m.id, label: m.label }))}
-                onValueChange={(v) => v && changeModel(v as ModelId)}
+            <div className="flex items-end gap-2">
+              <div className="flex-1 space-y-1">
+                <Label className="text-xs">Modelo</Label>
+                <Select
+                  value={field.state.value}
+                  items={family.map((m) => ({ value: m.id, label: m.label }))}
+                  onValueChange={(v) => v && changeModel(v as ModelId)}
+                >
+                  <SelectTrigger className="w-full" size="sm">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {family.map((m) => (
+                      <SelectItem key={m.id} value={m.id}>
+                        {m.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <Button
+                type="button"
+                variant="outline"
+                size="icon-sm"
+                aria-label="Aleatorizar rotores y plugboard"
+                title="Aleatorizar"
+                onClick={randomize}
               >
-                <SelectTrigger className="w-full" size="sm">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {family.map((m) => (
-                    <SelectItem key={m.id} value={m.id}>
-                      {m.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+                <Shuffle />
+              </Button>
             </div>
-            <Button
-              type="button"
-              variant="outline"
-              size="icon-sm"
-              aria-label="Aleatorizar rotores y plugboard"
-              title="Aleatorizar"
-              onClick={randomize}
-            >
-              <Shuffle />
-            </Button>
-          </div>
           )
         }}
       </form.Field>
@@ -450,7 +469,11 @@ export function ConfigPanel() {
           const count = values.rotors.length
           const model = values.model
           const duplicated = new Set(values.rotors).size !== count
-          const set = (key: 'rotors' | 'positions' | 'rings', i: number, v: string | number) => {
+          const set = (
+            key: 'rotors' | 'positions' | 'rings',
+            i: number,
+            v: string | number,
+          ) => {
             const next = [...values[key]] as (string | number)[]
             next[i] = v
             form.setFieldValue(key, next as never)
@@ -465,7 +488,10 @@ export function ConfigPanel() {
                 <span className="text-[10px] text-muted-foreground">Rotor</span>
                 <span className="text-[10px] text-muted-foreground">Posición</span>
                 <span className="text-[10px] text-muted-foreground">Anillo</span>
-                <span className="text-[10px] text-muted-foreground" title="Posición actual">
+                <span
+                  className="text-[10px] text-muted-foreground"
+                  title="Posición actual"
+                >
                   Ver
                 </span>
                 {values.rotors.map((id, i) => {
@@ -481,7 +507,11 @@ export function ConfigPanel() {
                         items={options.map((o) => ({ value: o, label: rotorShort(o) }))}
                         onValueChange={(v) => v && set('rotors', i, v)}
                       >
-                        <SelectTrigger size="sm" className="w-full px-2" aria-label={`Rotor ${i + 1}`}>
+                        <SelectTrigger
+                          size="sm"
+                          className="w-full px-2"
+                          aria-label={`Rotor ${i + 1}`}
+                        >
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -529,21 +559,21 @@ export function ConfigPanel() {
               MODELS[model].family === 'typex' ? null : (
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="text-sm font-semibold">Reflector</h3>
-                <Select
-                  value={field.state.value}
-                  onValueChange={(v) => v && field.handleChange(v as ReflectorId)}
-                >
-                  <SelectTrigger className="w-28" size="sm" aria-label="Reflector">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {MODELS[model].reflectors.map((r) => (
-                      <SelectItem key={r} value={r}>
-                        {r}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                  <Select
+                    value={field.state.value}
+                    onValueChange={(v) => v && field.handleChange(v as ReflectorId)}
+                  >
+                    <SelectTrigger className="w-28" size="sm" aria-label="Reflector">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {MODELS[model].reflectors.map((r) => (
+                        <SelectItem key={r} value={r}>
+                          {r}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
               )
             }
@@ -580,7 +610,6 @@ export function ConfigPanel() {
           </form.Field>
         )}
       </form.Subscribe>
-
     </section>
   )
 }

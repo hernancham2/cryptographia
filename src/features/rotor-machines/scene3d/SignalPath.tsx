@@ -1,8 +1,8 @@
 import { Line } from '@react-three/drei'
 import { useSelector } from '@tanstack/react-store'
 import { memo, useMemo } from 'react'
-import type { LetterTrace } from '@/lib/enigma/machine'
-import { uiStore } from '@/lib/enigma/store'
+import type { LetterTrace } from '@/features/rotor-machines/engine/machine'
+import { uiStore } from '@/features/rotor-machines/store'
 import { buildSignalPath, slicePolyline } from './layout'
 import type { PathPiece } from './layout'
 

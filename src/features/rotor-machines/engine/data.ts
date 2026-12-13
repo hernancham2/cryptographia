@@ -20,7 +20,10 @@ export interface RotorDef {
   fixed?: boolean
 }
 
-export const ROTORS: Record<RotorId | GreekRotorId | TypexRotorId | TypexStatorId, RotorDef> = {
+export const ROTORS: Record<
+  RotorId | GreekRotorId | TypexRotorId | TypexStatorId,
+  RotorDef
+> = {
   I: { id: 'I', wiring: 'EKMFLGDQVZNTOWYHXUSPAIBRCJ', notches: 'Q' },
   II: { id: 'II', wiring: 'AJDKSIRUXBLHWTMCQGZNPYFVOE', notches: 'E' },
   III: { id: 'III', wiring: 'BDFHJLCPRTXVZNYEIWGAKMUSQO', notches: 'V' },
@@ -32,11 +35,43 @@ export const ROTORS: Record<RotorId | GreekRotorId | TypexRotorId | TypexStatorI
   Beta: { id: 'Beta', wiring: 'LEYJVCNIXWPBQMDRTAKZGFUHOS', notches: '' },
   Gamma: { id: 'Gamma', wiring: 'FSOKANUERHMBTIYCWLQPZXVGJD', notches: '' },
   // Typex didáctico: solo los rotores II y III tienen muescas (cinco cada uno); el I no hace avanzar a nadie.
-  'T-I': { id: 'T-I', name: 'Rotor I', short: 'I', wiring: 'EKMFLGDQVZNTOWYHXUSPAIBRCJ', notches: '' },
-  'T-II': { id: 'T-II', name: 'Rotor II', short: 'II', wiring: 'AJDKSIRUXBLHWTMCQGZNPYFVOE', notches: 'ABHNT' },
-  'T-III': { id: 'T-III', name: 'Rotor III', short: 'III', wiring: 'BDFHJLCPRTXVZNYEIWGAKMUSQO', notches: 'CFJOU' },
-  'E-I': { id: 'E-I', name: 'Estator I', short: 'I', wiring: 'ESOVPZJAYQUIRHXLNFTGKDCMWB', notches: '', fixed: true },
-  'E-II': { id: 'E-II', name: 'Estator II', short: 'II', wiring: 'VZBRGITYUPSDNHLXAWMJQOFECK', notches: '', fixed: true },
+  'T-I': {
+    id: 'T-I',
+    name: 'Rotor I',
+    short: 'I',
+    wiring: 'EKMFLGDQVZNTOWYHXUSPAIBRCJ',
+    notches: '',
+  },
+  'T-II': {
+    id: 'T-II',
+    name: 'Rotor II',
+    short: 'II',
+    wiring: 'AJDKSIRUXBLHWTMCQGZNPYFVOE',
+    notches: 'ABHNT',
+  },
+  'T-III': {
+    id: 'T-III',
+    name: 'Rotor III',
+    short: 'III',
+    wiring: 'BDFHJLCPRTXVZNYEIWGAKMUSQO',
+    notches: 'CFJOU',
+  },
+  'E-I': {
+    id: 'E-I',
+    name: 'Estator I',
+    short: 'I',
+    wiring: 'ESOVPZJAYQUIRHXLNFTGKDCMWB',
+    notches: '',
+    fixed: true,
+  },
+  'E-II': {
+    id: 'E-II',
+    name: 'Estator II',
+    short: 'II',
+    wiring: 'VZBRGITYUPSDNHLXAWMJQOFECK',
+    notches: '',
+    fixed: true,
+  },
 }
 
 export const rotorName = (id: string) =>
@@ -51,7 +86,16 @@ export const REFLECTORS: Record<ReflectorId, { id: ReflectorId; wiring: string }
   'C-thin': { id: 'C-thin', wiring: 'RDOBJNTKVEHMLFCWZAXGYIPSUQ' },
 }
 
-export const STANDARD_ROTORS: RotorId[] = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII']
+export const STANDARD_ROTORS: RotorId[] = [
+  'I',
+  'II',
+  'III',
+  'IV',
+  'V',
+  'VI',
+  'VII',
+  'VIII',
+]
 
 export interface ModelDef {
   id: ModelId
@@ -118,4 +162,3 @@ export const MODELS: Record<ModelId, ModelDef> = {
     stators: ['E-I', 'E-II'],
   },
 }
-

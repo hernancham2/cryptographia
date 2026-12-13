@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { AppHeader } from '@/components/enigma/AppHeader'
-import { Simulator } from '@/components/enigma/Simulator'
+import { SimulatorPage } from '@/components/layout/SimulatorPage'
+import { RotorSimulator } from '@/features/rotor-machines/components/RotorSimulator'
 
 export const Route = createFileRoute('/typex')({
   head: () => ({ meta: [{ title: 'Typex · Cryptographia' }] }),
@@ -9,9 +9,8 @@ export const Route = createFileRoute('/typex')({
 
 function TypexPage() {
   return (
-    <div className="flex min-h-screen flex-col lg:h-screen lg:overflow-hidden">
-      <AppHeader machine="typex" />
-      <Simulator machine="typex" />
-    </div>
+    <SimulatorPage id="typex">
+      <RotorSimulator machine="typex" />
+    </SimulatorPage>
   )
 }

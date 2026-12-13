@@ -1,5 +1,5 @@
 import { CanvasTexture, RepeatWrapping, SRGBColorSpace } from 'three'
-import { ALPHABET } from '@/lib/enigma/data'
+import { ALPHABET } from '@/features/rotor-machines/engine/data'
 
 const cache = new Map<string, CanvasTexture>()
 

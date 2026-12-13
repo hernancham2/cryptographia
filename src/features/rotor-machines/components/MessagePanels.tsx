@@ -3,11 +3,26 @@ import { Check, Copy, Lock } from 'lucide-react'
 import { memo, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
-import { MAX_MESSAGE, jumpToLetter, messageStore, patchUi, uiStore, useResult } from '@/lib/enigma/store'
+import {
+  MAX_MESSAGE,
+  jumpToLetter,
+  messageStore,
+  patchUi,
+  uiStore,
+  useResult,
+} from '@/features/rotor-machines/store'
 import { cn } from '@/lib/utils'
 import { startEncryption } from './StepPlayer'
 
-const Panel = ({ title, children, className }: { title: string; children: React.ReactNode; className?: string }) => (
+const Panel = ({
+  title,
+  children,
+  className,
+}: {
+  title: string
+  children: React.ReactNode
+  className?: string
+}) => (
   <section className={cn('flex min-h-0 flex-col gap-2 p-3 not-last:border-b', className)}>
     <h2 className="text-sm font-semibold">{title}</h2>
     {children}
@@ -41,15 +56,23 @@ export function MessagePanel() {
         </Button>
       </div>
       <p className="text-[11px] text-muted-foreground">
-        {message.length} / {MAX_MESSAGE} · solo se cifran las letras A–Z (se ignoran acentos y símbolos)
+        {message.length} / {MAX_MESSAGE} · solo se cifran las letras A–Z (se ignoran
+        acentos y símbolos)
       </p>
     </Panel>
   )
 }
 
-const CipherLetters = memo(function CipherLetters({ cipher, cursor }: { cipher: string; cursor: number }) {
+const CipherLetters = memo(function CipherLetters({
+  cipher,
+  cursor,
+}: {
+  cipher: string
+  cursor: number
+}) {
   const groups: { start: number; text: string }[] = []
-  for (let i = 0; i < cipher.length; i += 5) groups.push({ start: i, text: cipher.slice(i, i + 5) })
+  for (let i = 0; i < cipher.length; i += 5)
+    groups.push({ start: i, text: cipher.slice(i, i + 5) })
   return (
     <p className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-sm tracking-wider">
       {groups.map((g) => (
@@ -62,7 +85,10 @@ const CipherLetters = memo(function CipherLetters({ cipher, cursor }: { cipher: 
                 type="button"
                 aria-label={`Letra ${idx + 1}: ${ch}`}
                 onClick={() => jumpToLetter(idx, cipher.length)}
-                className={cn('rounded-sm hover:bg-accent', idx === cursor && 'bg-primary text-primary-foreground')}
+                className={cn(
+                  'rounded-sm hover:bg-accent',
+                  idx === cursor && 'bg-primary text-primary-foreground',
+                )}
               >
                 {ch}
               </button>
@@ -93,11 +119,15 @@ export function CipherPanel() {
         {cipher ? (
           <CipherLetters cipher={cipher} cursor={cursor} />
         ) : (
-          <p className="text-xs text-muted-foreground">El texto cifrado aparecerá aquí.</p>
+          <p className="text-xs text-muted-foreground">
+            El texto cifrado aparecerá aquí.
+          </p>
         )}
       </div>
       <div className="flex items-center justify-between">
-        <span className="text-[11px] text-muted-foreground">Haz clic en una letra para ver su recorrido.</span>
+        <span className="text-[11px] text-muted-foreground">
+          Haz clic en una letra para ver su recorrido.
+        </span>
         <Button variant="outline" size="sm" onClick={copy} disabled={!cipher}>
           {copied ? <Check /> : <Copy />} {copied ? 'Copiado' : 'Copiar'}
         </Button>

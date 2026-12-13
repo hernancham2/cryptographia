@@ -16,7 +16,7 @@ const typex = () => defaultConfig('TYPEX')
 describe('datos del Typex', () => {
   it('cada cableado es una permutación del alfabeto', () => {
     for (const id of ['T-I', 'T-II', 'T-III', 'E-I', 'E-II'] as const) {
-      expect([...ROTORS[id].wiring].sort().join('')).toBe(ALPHABET)
+      expect([...ROTORS[id].wiring].toSorted().join('')).toBe(ALPHABET)
     }
   })
 
@@ -62,13 +62,25 @@ describe('Typex', () => {
 
   it('una muesca del rotor III hace avanzar al rotor II', () => {
     // Rotor III (índice 2) en C, una de sus muescas: el rotor II (índice 1) avanza.
-    const notches = [rotorNotches('T-I'), rotorNotches('T-II'), rotorNotches('T-III'), [], []]
+    const notches = [
+      rotorNotches('T-I'),
+      rotorNotches('T-II'),
+      rotorNotches('T-III'),
+      [],
+      [],
+    ]
     const r = advance([0, 3, 2, 0, 0], (slot) => notches[slot], 2, false)
     expect(r.stepped).toEqual([false, true, true, false, false])
   })
 
   it('acarreo: el rotor I avanza solo si el III y el II están en muesca a la vez', () => {
-    const notches = [rotorNotches('T-I'), rotorNotches('T-II'), rotorNotches('T-III'), [], []]
+    const notches = [
+      rotorNotches('T-I'),
+      rotorNotches('T-II'),
+      rotorNotches('T-III'),
+      [],
+      [],
+    ]
     const at = (p: number[]) => advance(p, (slot) => notches[slot], 2, false).stepped
     // II en muesca (A) pero III fuera de las suyas: no avanza ni el II ni el I.
     expect(at([0, 0, 0, 0, 0])).toEqual([false, false, true, false, false])
@@ -99,7 +111,9 @@ describe('plugboard del Typex', () => {
 
   it('es una permutación de un solo sentido, no recíproca', () => {
     const { forward, backward } = directedPlugboardMap(plugs)
-    expect([...forward].sort((x, y) => x - y)).toEqual(Array.from({ length: 26 }, (_, i) => i))
+    expect(forward.toSorted((x, y) => x - y)).toEqual(
+      Array.from({ length: 26 }, (_, i) => i),
+    )
     expect(forward[0]).toBe(2) // A → C
     expect(forward[2]).toBe(4) // C → E, no C → A
     expect(backward[forward[0]]).toBe(0)
@@ -144,6 +158,8 @@ describe('reflector reconfigurable del Typex', () => {
     const cipher = encryptText(cfg, plain)
     expect(cipher).not.toBe(encryptText({ ...cfg, reflectorPairs: b }, plain))
     expect(encryptText(cfg, cipher)).toBe(plain)
-    expect(encryptTrace(cfg, 'A')[0].steps.some((s) => s.label === 'Reflector personalizado')).toBe(true)
+    expect(
+      encryptTrace(cfg, 'A')[0].steps.some((s) => s.label === 'Reflector personalizado'),
+    ).toBe(true)
   })
 })

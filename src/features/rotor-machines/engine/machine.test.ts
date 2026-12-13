@@ -1,11 +1,19 @@
 import { describe, expect, it } from 'vitest'
-import { advance, defaultConfig, encryptText, encryptTrace, normalizeText } from './machine'
+import {
+  advance,
+  defaultConfig,
+  encryptText,
+  encryptTrace,
+  normalizeText,
+} from './machine'
 import type { EnigmaConfig } from './machine'
 
 const m3 = (over: Partial<EnigmaConfig> = {}): EnigmaConfig => ({
   ...defaultConfig('M3'),
   ...over,
 })
+
+const notches = (slot: number) => [[16], [4], [21]][slot]
 
 describe('enigma M3', () => {
   it('cifra AAAAA como BDZGO con la configuración básica (I II III, UKW B, AAA)', () => {
@@ -47,7 +55,6 @@ describe('enigma M3', () => {
   })
 
   it('produce el doble paso del rotor central (ADU -> ADV -> AEW -> BFX)', () => {
-    const notches = (slot: number) => [[16], [4], [21]][slot]
     let positions = [0, 3, 20]
     const seq: number[][] = []
     for (let i = 0; i < 3; i++) {

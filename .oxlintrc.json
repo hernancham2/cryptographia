@@ -3,7 +3,7 @@
   "plugins": ["typescript", "react", "unicorn", "oxc", "import"],
   "categories": { "correctness": "error", "suspicious": "warn" },
   "ignorePatterns": [
-    "enigma",
+    "/enigma",
     "src/components/ui",
     "dist",
     ".output",

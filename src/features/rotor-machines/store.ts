@@ -1,9 +1,14 @@
 import { createStore, useSelector } from '@tanstack/react-store'
 import { useMemo } from 'react'
-import { MODELS } from './data'
-import type { ModelId } from './data'
-import { defaultConfig, encryptTrace, groupBlocks, normalizeText } from './machine'
-import type { EnigmaConfig, LetterTrace } from './machine'
+import { MODELS } from '@/features/rotor-machines/engine/data'
+import type { ModelId } from '@/features/rotor-machines/engine/data'
+import {
+  defaultConfig,
+  encryptTrace,
+  groupBlocks,
+  normalizeText,
+} from '@/features/rotor-machines/engine/machine'
+import type { EnigmaConfig, LetterTrace } from '@/features/rotor-machines/engine/machine'
 
 export const DEFAULT_MESSAGE =
   'HOLA MUNDO, ESTA ES UNA PRUEBA DEL SIMULADOR DE ENIGMA. LA MAQUINA CIFRA CADA LETRA UTILIZANDO UN SISTEMA DE ROTORES, REFLECTOR Y PLUGBOARD. DISFRUTA LA EXPERIENCIA!'
@@ -34,8 +39,6 @@ export const configStore = createStore<EnigmaConfig>(ENIGMA_DEMO)
 
 export const messageStore = createStore<string>(DEFAULT_MESSAGE)
 
-export type Theme = 'light' | 'dark'
-
 /** Módulo de la máquina que se muestra de forma aislada en la vista 3D. */
 export type ModuleId = 'all' | 'keyboard' | 'lamps' | 'plugboard' | 'rotors' | 'reflector'
 
@@ -52,7 +55,6 @@ export interface UiState {
   showInterior: boolean
   stepAnimation: boolean
   autoRotate: boolean
-  theme: Theme
 }
 
 export const uiStore = createStore<UiState>({
@@ -66,10 +68,10 @@ export const uiStore = createStore<UiState>({
   showInterior: true,
   stepAnimation: true,
   autoRotate: false,
-  theme: 'light',
 })
 
-export const patchUi = (patch: Partial<UiState>) => uiStore.setState((s) => ({ ...s, ...patch }))
+export const patchUi = (patch: Partial<UiState>) =>
+  uiStore.setState((s) => ({ ...s, ...patch }))
 
 export interface EnigmaResult {
   config: EnigmaConfig
@@ -119,7 +121,13 @@ export function ensureMachine(family: 'enigma' | 'typex') {
     plugboard: next.plugboard.map(([a, b]) => [a, b]),
     reflectorPairs: next.reflectorPairs?.map(([a, b]) => [a, b]),
   }))
-  uiStore.setState((u) => ({ ...u, cursor: 0, phase: null, playing: false, focus: 'all' }))
+  uiStore.setState((u) => ({
+    ...u,
+    cursor: 0,
+    phase: null,
+    playing: false,
+    focus: 'all',
+  }))
 }
 
 export function jumpToLetter(cursor: number, max: number) {

@@ -1,6 +1,6 @@
 import { createFileRoute, Outlet, useMatchRoute } from '@tanstack/react-router'
-import { AppHeader } from '@/components/enigma/AppHeader'
-import { Simulator } from '@/components/enigma/Simulator'
+import { SimulatorPage } from '@/components/layout/SimulatorPage'
+import { RotorSimulator } from '@/features/rotor-machines/components/RotorSimulator'
 
 export const Route = createFileRoute('/enigma')({
   head: () => ({ meta: [{ title: 'Enigma · Cryptographia' }] }),
@@ -11,9 +11,8 @@ function EnigmaLayout() {
   const matchRoute = useMatchRoute()
   const isRoot = Boolean(matchRoute({ to: '/enigma', fuzzy: false }))
   return (
-    <div className="flex min-h-screen flex-col lg:h-screen lg:overflow-hidden">
-      <AppHeader />
-      {isRoot ? <Simulator machine="enigma" /> : <Outlet />}
-    </div>
+    <SimulatorPage id="enigma">
+      {isRoot ? <RotorSimulator machine="enigma" /> : <Outlet />}
+    </SimulatorPage>
   )
 }

@@ -1,4 +1,4 @@
-import type { Theme } from '@/lib/enigma/store'
+import type { Theme } from '@/lib/theme'
 
 export interface ScenePalette {
   ink: string

@@ -3,8 +3,8 @@ import { useFrame } from '@react-three/fiber'
 import { memo, useMemo, useRef } from 'react'
 import { CatmullRomCurve3, DoubleSide, TubeGeometry } from 'three'
 import type { Group, Vector3 } from 'three'
-import { ALPHABET, ROTORS } from '@/lib/enigma/data'
-import { indexLetter, rotorNotches } from '@/lib/enigma/machine'
+import { ALPHABET, ROTORS } from '@/features/rotor-machines/engine/data'
+import { indexLetter, rotorNotches } from '@/features/rotor-machines/engine/machine'
 import {
   AXIS_Y,
   AXIS_Z,
